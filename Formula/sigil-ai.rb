@@ -1,23 +1,26 @@
 class SigilAi < Formula
   desc "TUI-first Rust AI coding agent"
   homepage "https://github.com/JimmyDaddy/sigil"
-  version "0.0.1-alpha.5"
+  version "0.0.1-alpha.6"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/JimmyDaddy/sigil/releases/download/v0.0.1-alpha.5/sigil-0.0.1-alpha.5-aarch64-apple-darwin.tar.gz"
-      sha256 "e9fcffbcff9b856d9b13b655bf1d865616abb4dc61cf0a719fc40509f0434d5f"
+      url "https://github.com/JimmyDaddy/sigil/releases/download/v0.0.1-alpha.6/sigil-0.0.1-alpha.6-aarch64-apple-darwin.tar.gz"
+      sha256 "9a4a2965313448109d9d9c135c674a09e4c13ea51de99852b106f92e2baee251"
     end
 
     on_intel do
-      url "https://github.com/JimmyDaddy/sigil/releases/download/v0.0.1-alpha.5/sigil-0.0.1-alpha.5-x86_64-apple-darwin.tar.gz"
-      sha256 "98cc5dd8664c612e8d6c9ce9bf4a37c97db54c1f9aeb77fda59d1062488da7bc"
+      url "https://github.com/JimmyDaddy/sigil/releases/download/v0.0.1-alpha.6/sigil-0.0.1-alpha.6-x86_64-apple-darwin.tar.gz"
+      sha256 "dd2913ce3024979c4f35c16b86048fd23bba49b4cd2090cd844db26393dacf27"
     end
   end
 
   def install
     bin.install "sigil"
+    if File.exist?("sigil-orchestration-rollout-v1.json")
+      bin.install "sigil-orchestration-rollout-v1.json"
+    end
   end
 
   test do
